@@ -24,7 +24,9 @@
       const el = id === '#top' ? 0 : document.querySelector(id);
       if (el === null) return;
       e.preventDefault();
-      lenis.scrollTo(el, { offset: id === '#top' ? 0 : -76, duration: 1.8 });
+      if (nm && nm.open) nm.open = false;
+      lenis.start();
+      lenis.scrollTo(el, { offset: id === '#top' ? 0 : -76, duration: 1.8, force: true });
     }));
     // native sideways shelf keeps its own wheel and touch
     $$('.shelf').forEach((s) => s.setAttribute('data-lenis-prevent', ''));
